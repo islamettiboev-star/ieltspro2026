@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Pro 2026 - AI O'quv Platformasi</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Google Sign-In -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --bg-hover: #22222f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-blue: #3b82f6;
+            --accent-light: #60a5fa;
+            --accent-cyan: #22d3ee;
+            --border-color: #2a2a3a;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gradient-blue: linear-gradient(135deg, #3b82f6, #22d3ee);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        nav a, nav button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav button:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        nav a.active {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-login {
+            background: var(--gradient-blue) !important;
+            color: white !important;
+            border: none;
+            padding: 10px 24px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-hover);
+            border: 2px solid var(--accent-blue);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        main {
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(ellipse at center top, rgba(59, 130, 246, 0.15), transparent 60%);
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent-blue);
+        }
+
+        /* ==================== STATS ==================== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            padding: 40px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-4px);
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title span {
+            color: var(--accent-blue);
+        }
+
+        /* ==================== COURSE CARDS ==================== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .course-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-header {
+            padding: 24px;
+            background: var(--bg-hover);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-blue);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .course-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .course-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .course-footer {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-progress {
+            height: 6px;
+            background: var(--bg-hover);
+            border-radius: 3px;
+            flex: 1;
+            margin-right: 16px;
+        }
+
+        .course-progress-bar {
+            height: 100%;
+            background: var(--gradient-blue);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ==================== PAGES ==================== */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== TEST PAGE ==================== */
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timer {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 16px 20px;
+            background: var(--bg-hover);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        /* ==================== UPLOAD SECTION ==================== */
+        .upload-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 48px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .upload-formats {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* ==================== MATERIALS GRID ==================== */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .material-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .material-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .material-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .material-icon.video { background: rgba(239, 68, 68, 0.2); }
+        .material-icon.audio { background: rgba(34, 197, 94, 0.2); }
+        .material-icon.pdf { background: rgba(59, 130, 246, 0.2); }
+
+        .material-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .material-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== AI CHAT ==================== */
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            height: calc(100vh - 200px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chat-message {
+            max-width: 80%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            line-height: 1.6;
+        }
+
+        .chat-message.user {
+            background: var(--accent-blue);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.ai {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-container {
+            padding: 24px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .chat-send {
+            padding: 16px 24px;
+            background: var(--gradient-blue);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.05);
+        }
+
+        /* ==================== INVITE CODE ==================== */
+        .invite-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .invite-code-display {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 24px;
+            background: var(--bg-hover);
+            border-radius: 12px;
+            margin: 20px 0;
+            letter-spacing: 4px;
+            color: var(--accent-blue);
+        }
+
+        .invite-input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        /* ==================== LIVE SESSION ==================== */
+        .live-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .live-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+
+        .live-controls {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .live-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .live-btn.mic { background: var(--bg-hover); color: var(--text-primary); }
+        .live-btn.cam { background: var(--bg-hover); color: var(--text-primary); }
+        .live-btn.end { background: var(--error); color: white; }
+
+        /* ==================== MODAL ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            padding: 32px;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            background: var(--bg-hover);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .google-btn:hover {
+            border-color: var(--accent-blue);
+            background: var(--bg-hover);
+        }
+
+        .google-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+            color: var(--text-muted);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        /* ==================== TOAST ==================== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            padding: 16px 24px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--error); }
+        .toast.info { border-color: var(--accent-blue); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ==================== ADMIN PANEL ==================== */
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .admin-tab {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .admin-tab.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .admin-stat {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .admin-stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .admin-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== BACK BUTTON ==================== */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .modal {
+                margin: 20px;
+                max-width: calc(100% - 40px);
+            }
+
+            .chat-message {
+                max-width: 90%;
+            }
+        }
+
+        /* ==================== LOADING ==================== */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">📚</div>
+                IELTS Pro
+            </a>
+            
+            <nav id="main-nav">
+                <a href="#" class="active" data-page="home">Bosh sahifa</a>
+                <a href="#" data-page="courses">Kurslar</a>
+                <a href="#" data-page="tests">Testlar</a>
+                <a href="#" data-page="materials">Materiallar</a>
+                <a href="#" data-page="ai-chat">AI Chat</a>
+                <a href="#" data-page="live" id="nav-live" class="hidden">Live</a>
+            </nav>
+
+            <div class="user-menu" id="user-menu">
+                <button class="btn btn-login" id="login-btn" onclick="openModal('auth')">Kirish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- HOME PAGE -->
+        <div class="page active" id="page-home">
+            <div class="hero">
+                <h1>IELTS <span>Pro 2026</span></h1>
+                <p>AI yordamida IELTS imtihoniga tayyorlaning. Listening, Reading, Writing, Speaking — barchasi bir joyda!</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('courses')">🚀 Boshlash</button>
+                    <button class="btn btn-secondary" onclick="showPage('tests')">📝 Test yechish</button>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value">1000+</div>
+                        <div class="stat-label">Savollar</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">Video darslar</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">AI</div>
+                        <div class="stat-label">Shaxsiy yordam</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Qo'llab-quvvatlash</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSES PAGE -->
+        <div class="page" id="page-courses">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← Orqaga</button>
+                <h2 class="section-title">📚 <span>Kurslar</span></h2>
+                <div class="courses-grid">
+                    <div class="course-card" onclick="showPage('listening')">
+                        <div class="course-header">
+                            <div class="course-icon">🎧</div>
+                            <div class="course-title">LISTENING</div>
+                            <div class="course-desc">Audio materiallar va test mashqlari</div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-progress"><div class="course-progress-bar" style="width: 30%"></div></div>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                    <div class="course-card" onclick="showPage('reading')">
+                        <div class="course-header">
+                            <div class="course-icon">📖</div>
+                            <div class="course-title">READING</div>
+                            <div class="course-desc">O'qish mashqlari va strategiyalar</div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-progress"><div class="course-progress-bar" style="width: 45%"></div></div>
+                            <span>45%</span>
+                        </div>
+                    </div>
+                    <div class="course-card" onclick="showPage('writing')">
+                        <div class="course-header">
+                            <div class="course-icon">✍️</div>
+                            <div class="course-title">WRITING</div>
+                            <div class="course-desc">Essay va Task yozish</div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-progress"><div class="course-progress-bar" style="width: 20%"></div></div>
+                            <span>20%</span>
+                        </div>
+                    </div>
+                    <div class="course-card" onclick="showPage('speaking')">
+                        <div class="course-header">
+                            <div class="course-icon">🎤</div>
+                            <div class="course-title">SPEAKING</div>
+                            <div class="course-desc">AI bilan suhbat mashqlari</div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-progress"><div class="course-progress-bar" style="width: 15%"></div></div>
+                            <span>15%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTS PAGE -->
+        <div class="page" id="page-tests">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← Orqaga</button>
+                <h2 class="section-title">📝 <span>Mock Testlar</span></h2>
+                <div class="courses-grid">
+                    <div class="course-card" onclick="startTest('listening')">
+                        <div class="course-header">
+                            <div class="course-icon">🎧</div>
+                            <div class="course-title">Listening Test</div>
+                            <div class="course-desc">40 savol • 30 daqiqa</div>
+                        </div>
+                    </div>
+                    <div class="course-card" onclick="startTest('reading')">
+                        <div class="course-header">
+                            <div class="course-icon">📖</div>
+                            <div class="course-title">Reading Test</div>
+                            <div class="course-desc">40 savol • 60 daqiqa</div>
+                        </div>
+                    </div>
+                    <div class="course-card" onclick="startTest('writing')">
+                        <div class="course-header">
+                            <div class="course-icon">✍️</div>
+                            <div class="course-title">Writing Test</div>
+                            <div class="course-desc">2 ta task • 60 daqiqa</div>
+                        </div>
+                    </div>
+                    <div class="course-card" onclick="startTest('speaking')">
+                        <div class="course-header">
+                            <div class="course-icon">🎤</div>
+                            <div class="course-title">Speaking Test</div>
+                            <div class="course-desc">3 qism • 15 daqiqa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATERIALS PAGE -->
+        <div class="page" id="page-materials">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← Orqaga</button>
+                <h2 class="section-title">📂 <span>Materiallar</span></h2>
+
+                <!-- Upload Section (Owner only) -->
+                <div class="upload-section hidden" id="upload-section">
+                    <h3 style="margin-bottom: 20px;">📤 Material yuklash</h3>
+                    <div class="form-group">
+                        <label class="form-label">Kategoriya</label>
+                        <select class="form-select" id="upload-category">
+                            <option value="video">🎬 Video</option>
+                            <option value="audio">🎧 Audio</option>
+                            <option value="pdf">📄 PDF</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Sarlavha</label>
+                        <input type="text" class="form-input" id="upload-title" placeholder="Material nomi...">
+                    </div>
+                    <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text">Fayl yuklash uchun bosing</div>
+                        <div class="upload-formats">MP4, MP3, PDF • Max 100MB</div>
+                    </div>
+                    <input type="file" class="file-input" id="file-input" accept=".mp4,.mp3,.pdf,.wav,.m4a" onchange="handleFileSelect(this)">
+                    <div id="upload-preview" class="hidden" style="margin-top: 20px; padding: 16px; background: var(--bg-hover); border-radius: 12px;">
+                        <span id="upload-filename"></span>
+                        <button class="btn btn-primary" style="margin-top: 12px;" onclick="uploadMaterial()">📤 Yuklash</button>
+                    </div>
+                </div>
+
+                <div id="materials-list">
+                    <div class="materials-grid" id="materials-grid"></div>
+                    <p id="no-materials" class="hidden" style="text-align: center; color: var(--text-muted); padding: 40px;">Hozircha materiallar yo'q</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI CHAT PAGE -->
+        <div class="page" id="page-ai-chat">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← Orqaga</button>
+                <h2 class="section-title">🤖 <span>AI Yordamchi</span></h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-message ai">Salom! Men sizning IELTS yordamchingizman. Savollaringizni bering!</div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <input type="text" class="chat-input" id="chat-input" placeholder="Xabar yozing..." onkeypress="if(event.key==='Enter')sendMessage()">
+                            <button class="chat-send" onclick="sendMessage()">📤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE PAGE -->
+        <div class="page" id="page-live">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← Orqaga</button>
+                <h2 class="section-title">📺 <span>Live Session</span></h2>
+
+                <div class="invite-section" id="invite-join-section">
+                    <h3 style="margin-bottom: 20px;">🎟️ Invite kod bilan qo'shilish</h3>
+                    <input type="text" class="invite-input" id="invite-code-input" placeholder="Invite kodni kiriting..." maxlength="8">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="joinWithInvite()">Qo'shilish</button>
+                </div>
+
+                <div class="invite-section hidden" id="owner-live-controls" style="margin-top: 24px;">
+                    <h3 style="margin-bottom: 20px;">🔧 Admin Controls</h3>
+                    <div class="form-group">
+                        <label class="form-label">Session nomi</label>
+                        <input type="text" class="form-input" id="session-name" placeholder="Live dars nomi...">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 12px;" onclick="startLiveSession()">🎬 Live boshlash</button>
+                    <button class="btn btn-secondary" style="width: 100%;" onclick="generateInviteCode()">🎟️ Invite kod yaratish</button>
+                    <div class="invite-code-display hidden" id="generated-invite-code"></div>
+                </div>
+
+                <div class="live-container hidden" id="live-video-container" style="margin-top: 24px;">
+                    <iframe id="jitsi-frame" class="live-video" allow="camera; microphone; display-capture"></iframe>
+                    <div class="live-controls">
+                        <button class="live-btn mic" onclick="toggleMic()">🎤</button>
+                        <button class="live-btn cam" onclick="toggleCam()">📷</button>
+                        <button class="live-btn end" onclick="endLiveSession()">📴</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PAGE -->
+        <div class="page" id="page-admin">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">← Orqaga</button>
+                <h2 class="section-title">⚙️ <span>Admin Panel</span></h2>
+                <div class="admin-stats">
+                    <div class="admin-stat">
+                        <div class="admin-stat-value" id="stat-users">0</div>
+                        <div class="admin-stat-label">Foydalanuvchilar</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-value" id="stat-materials">0</div>
+                        <div class="admin-stat-label">Materiallar</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-value" id="stat-tests">0</div>
+                        <div class="admin-stat-label">Testlar</div>
+                    </div>
+                </div>
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="showAdminTab('users')">👥 Foydalanuvchilar</button>
+                    <button class="admin-tab" onclick="showAdminTab('materials')">📂 Materiallar</button>
+                    <button class="admin-tab" onclick="showAdminTab('invites')">🎟️ Invite kodlar</button>
+                </div>
+                <div id="admin-content"></div>
+            </div>
+        </div>
+
+        <!-- TEST ACTIVE PAGE -->
+        <div class="page" id="page-test-active">
+            <div class="container">
+                <div class="test-container">
+                    <div class="test-header">
+                        <button class="back-btn" onclick="endTest()" style="margin: 0;">← Chiqish</button>
+                        <div class="timer" id="test-timer">00:00</div>
+                        <button class="btn btn-primary" onclick="submitTest()">Tugatish</button>
+                    </div>
+                    <div id="test-questions"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="modal-auth">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Kirish</h3>
+                <button class="modal-close" onclick="closeModal('auth')">✕</button>
+            </div>
+            <div class="social-login">
+                <div id="google-signin-btn">
+                    <button class="google-btn" onclick="loginWithGoogle()">
+                        <img src="https://www.google.com/favicon.ico" alt="Google">
+                        Google bilan kirish
+                    </button>
+                </div>
+            </div>
+            <div class="divider">yoki</div>
+            <form id="login-form" onsubmit="loginWithEmail(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="login-email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Parol</label>
+                    <input type="password" class="form-input" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Kirish</button>
+            </form>
+            <p style="text-align: center; margin-top: 16px; color: var(--text-muted);">
+                Akkaunt yo'qmi? <a href="#" onclick="showRegisterForm()" style="color: var(--accent-blue);">Ro'yxatdan o'tish</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="modal-register">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Ro'yxatdan o'tish</h3>
+                <button class="modal-close" onclick="closeModal('register')">✕</button>
+            </div>
+            <form id="register-form" onsubmit="registerWithEmail(event)">
+                <div class="form-group">
+                    <label class="form-label">Ism</label>
+                    <input type="text" class="form-input" id="register-name" placeholder="Ismingiz" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="register-email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Parol</label>
+                    <input type="password" class="form-input" id="register-password" placeholder="••••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Ro'yxatdan o'tish</button>
+            </form>
+            <p style="text-align: center; margin-top: 16px; color: var(--text-muted);">
+                Akkaunt bormi? <a href="#" onclick="showLoginForm()" style="color: var(--accent-blue);">Kirish</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

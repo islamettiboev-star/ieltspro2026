@@ -1,0 +1,17 @@
+{
+  "name": "ieltspro2026",
+  "version": "1.0.0",
+  "description": "IELTS Pro 2026 - AI O'quv Platformasi",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@vercel/node": "^3.0.0"
+  }
+}
+
